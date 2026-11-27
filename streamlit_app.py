@@ -67,7 +67,7 @@ with st.sidebar:
     tau = st.number_input("tau (шаг dt = tau / 2)", min_value=0.01, max_value=10.0, value=float(DEFAULT_MEDIUM["tau"]), format="%.3f")
 
     st.header("3. 3D-сетка (open BC)")
-    N_grid = st.slider("Размер куба N³", min_value=24, max_value=80, value=int(DEFAULT_GRID["N"]), step=8)
+    N_grid = st.slider("Размер куба N³", min_value=24, max_value=180, value=int(DEFAULT_GRID["N"]), step=8)
     box_scale = st.slider("Размер бокса (× R0)", min_value=2.5, max_value=6.0, value=float(DEFAULT_GRID["box_scale"]), step=0.5)
     max_steps = st.slider("Макс. шагов релаксации", min_value=100, max_value=2000, value=int(DEFAULT_GRID["max_steps"]), step=100)
 
