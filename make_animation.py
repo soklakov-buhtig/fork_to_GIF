@@ -186,10 +186,13 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
         else:
             steps_p = int(np.clip(360 * (k_life / 5.0), 240, 720))
             tau_lbl = f"T={k_life:.0f}τ_ref (стабилен)"
-total = len(benchmark)
-prog_bar.progress(idx / float(total), text=f"Расчёт и рендер GIF ({idx + 1}/{total}): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
 
-#        prog_bar.progress(idx / 6.0, text=f"Расчёт и рендер GIF ({idx + 1}/6): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
+
+#        prog_bar.progress(idx / 6.0, text=f"Расчёт и рендер GIF ({idx + 1}/6): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")        
+        total = len(benchmark)
+        prog_bar.progress(idx / float(total), text=f"Расчёт и рендер GIF ({idx + 1}/{total}): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
+
+
         scale_r = (2.0 * 3.0) / max(float(m_p * n_p), 1.0)
         r0_p = float(r_e_fm) * scale_r
     #    N_eff = min(max(int(n_grid), int(2 * max(abs(m_p), abs(n_p)))), 48)
