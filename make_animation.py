@@ -212,7 +212,11 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
             gif_b = build_vortex_evolution_gif(res_p["psi_frames"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val)
         else:
             gif_b = build_vortex_gif(res_p["psi"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val, n_frames=int(n_frames))
-        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p})", gif_b))
+#        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p})", gif_b))
 
+        st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
+        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl}", gif_b))
+
+    
     prog_bar.progress(1.0, text="Все 6 GIF-анимаций готовы!")
     return gifs_6
