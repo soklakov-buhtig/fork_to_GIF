@@ -225,9 +225,15 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
 #        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl}", gif_b))
 
 
+#        st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
+#        bk_lbl = "Изгиб ОК: ДА" if res_p.get("energies", {}).get("buckling_ok", False) else "Изгиб ОК: НЕТ"
+#        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl}", gif_b))
+
+
         st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
         bk_lbl = "Изгиб ОК: ДА" if res_p.get("energies", {}).get("buckling_ok", False) else "Изгиб ОК: НЕТ"
-        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl}", gif_b))
+        amp_lbl = "Ядро ОК: ДА" if res_p.get("amp_ratio", 0.0) > 0.1 else "Ядро ОК: НЕТ"
+        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl} | {amp_lbl}", gif_b))
 
     
     prog_bar.progress(1.0, text="Все 6 GIF-анимаций готовы!")
