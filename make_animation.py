@@ -188,6 +188,8 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
             tau_lbl = f"T={k_life:.0f}τ_ref (стабилен)"
 
 
+
+        
 #        prog_bar.progress(idx / 6.0, text=f"Расчёт и рендер GIF ({idx + 1}/6): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")        
         total = len(benchmark)
         prog_bar.progress(idx / float(total), text=f"Расчёт и рендер GIF ({idx + 1}/{total}): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
@@ -214,8 +216,13 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
             gif_b = build_vortex_gif(res_p["psi"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val, n_frames=int(n_frames))
 #        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p})", gif_b))
 
+#        st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
+#        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl}", gif_b))
+
+
         st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
-        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl}", gif_b))
+        bk_lbl = "Изгиб ОК: ДА" if res_p.get("buckling_ok", False) else "Изгиб ОК: НЕТ"
+        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl}", gif_b))
 
     
     prog_bar.progress(1.0, text="Все 6 GIF-анимаций готовы!")
