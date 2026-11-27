@@ -137,7 +137,7 @@ def draw_bh_ribbons_3d(ax, psi, grid, phase_shift=0.0, init_centers=None, n_ribb
             p_bl = pts - w_half * e1 - t_half * e2
 
             for s in range(len(pts) - 1):
-                if u_line[s] < 0.04 * u_max:
+                if u_line[s] < 0.000000000000000004 * u_max:
                     continue
                 col = cmap(norm_c(u_line[s]))
                 polys.extend([
