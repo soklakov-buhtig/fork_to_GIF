@@ -189,7 +189,9 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
         prog_bar.progress(idx / 6.0, text=f"Расчёт и рендер GIF ({idx + 1}/6): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
         scale_r = (2.0 * 3.0) / max(float(m_p * n_p), 1.0)
         r0_p = float(r_e_fm) * scale_r
+    #    N_eff = min(max(int(n_grid), int(2 * max(abs(m_p), abs(n_p)))), 48)
         N_eff = min(max(int(n_grid), int(2 * max(abs(m_p), abs(n_p)))), 48)
+        
         grid_p = build_3d_grid(r0_p, N=N_eff, box_scale=5.5 if is_radiative else 3.2)
         psi0_p = init_hopf_vortex_3d(grid_p, r0_p, r0_p * 0.30, int(m_p), int(n_p))
         res_p = relax_vortex_3d(
