@@ -76,7 +76,7 @@ def draw_triple_cross_3d(ax, center, arm_len, color="black", lw=1.6, ls="-", alp
     ax.plot([cx - L, cx + L], [cy, cy], [cz, cz], color=color, lw=lw, ls=ls, alpha=alpha, zorder=20)
     ax.plot([cx, cx], [cy - L, cy + L], [cz, cz], color=color, lw=lw, ls=ls, alpha=alpha, zorder=20)
     ax.plot([cx, cx], [cy, cy], [cz - L, cz + L], color=color, lw=lw, ls=ls, alpha=alpha, zorder=20)
-def draw_bh_ribbons_3d(ax, psi, grid, phase_shift=0.0, init_centers=None, n_ribbons=10, n_steps=85):
+def draw_bh_ribbons_3d(ax, psi, grid, phase_shift=0.0, init_centers=None, n_ribbons=100, n_steps=85):
     """Рисует гладкие 3D-ленты (ширина ~ B, толщина ~ H, цвет ~ u) и тройные 3D-кресты."""
     X, Y, Z = grid["X"], grid["Y"], grid["Z"]
     L_half, dx = float(grid["L_half"]), float(grid["dx"])
