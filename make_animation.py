@@ -127,41 +127,40 @@ def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, z
     pil_frames = []
     total = len(psi_frames)
 
-
-    ghost_u = np.zeros_like(np.abs(psi_frames[0]))    
+    ghost_u = np.zeros_like(np.abs(psi_frames[0]))
     ghost_phase = np.angle(psi_frames[0])
-    
+
     for k, psi_k in enumerate(psi_frames):
-#        fig = plt.figure(figsize=(5.5, 5.0), dpi=110)
-        fig = plt.figure(figsize=(10.5, 5.0), dpi=110)
+        fig = plt.figure(figsize=(10.5, 5.2), dpi=110)
         ax1 = fig.add_subplot(121, projection="3d")
         ax2 = fig.add_subplot(122, projection="3d")
 
         ghost_u += np.abs(psi_k) ** 2
         psi_ghost = np.sqrt(ghost_u / float(k + 1)) * np.exp(1j * ghost_phase)
-    
-        
-        ax = fig.add_subplot(111, projection="3d")
-#        draw_bh_ribbons_3d(ax, psi_k, grid, phase_shift=0.3 * k, init_centers=init_centers)
-        draw_bh_ribbons_3d(ax2, psi_ghost, grid, phase_shift=0.0, init_centers=init_centers)
-        ax.set_xlim(-L_lim, L_lim)
-        ax.set_ylim(-L_lim, L_lim)
-        ax.set_zlim(-L_lim, L_lim)
-        ax.view_init(elev=float(elev_deg), azim=float(azim_deg))
 
-        title_str = f"{caption_txt}\nШаг эволюции {k + 1}/{total}" if caption_txt else f"Шаг эволюции {k + 1}/{total}"
-        ax.set_title(title_str, fontsize=9)
-        
-#       ax.set_title(f"Шаг эволюции {k + 1}/{total}", fontsize=10)
-        ax.set_xlabel("X (fm)", fontsize=8)
-        ax.set_ylabel("Y (fm)", fontsize=8)
-        ax.set_zlabel("Z (fm)", fontsize=8)
+        draw_bh_ribbons_3d(ax1, psi_k, grid, phase_shift=0.3 * k, init_centers=init_centers)
+        draw_bh_ribbons_3d(ax2, psi_ghost, grid, phase_shift=0.0, init_centers=init_centers)
+
+        for ax_i, sub_lbl in ((ax1, f"Эволюция: шаг {k + 1}/{total}"), (ax2, f"Призрак (интеграл по {k + 1} шагам)")):
+            ax_i.set_xlim(-L_lim, L_lim)
+            ax_i.set_ylim(-L_lim, L_lim)
+            ax_i.set_zlim(-L_lim, L_lim)
+            ax_i.view_init(elev=float(elev_deg), azim=float(azim_deg))
+            ax_i.set_title(sub_lbl, fontsize=9)
+            ax_i.set_xlabel("X (fm)", fontsize=8)
+            ax_i.set_ylabel("Y (fm)", fontsize=8)
+            ax_i.set_zlabel("Z (fm)", fontsize=8)
+
+        if caption_txt:
+            fig.suptitle(caption_txt, fontsize=9.5, y=0.98)
+
         plt.tight_layout()
         buf = io.BytesIO()
         fig.savefig(buf, format="png")
         plt.close(fig)
         buf.seek(0)
         pil_frames.append(Image.open(buf).convert("P", palette=Image.ADAPTIVE))
+
 
 
 
