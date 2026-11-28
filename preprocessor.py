@@ -50,7 +50,7 @@ def _single_elliptic_torus(X, Y, Z, R_major, R_minor, sigma_fm, m_tor, n_pol, ph
     return core_profile * np.exp(1j * phase)
 
 
-def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=2, n_pol=5, amplitude=1.0, aspect=1.35):
+def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=2, n_pol=5, amplitude=1.0, aspect=1.22):
     """
     Формирует объёмный 3D-вихрь протона из трёх взаимно ортогональных сцепленных
     эллиптических торов Борромео в плоскостях (XY), (YZ) и (ZX).
@@ -58,8 +58,13 @@ def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=2, n_pol=5, amplitude=
     X, Y, Z = grid["X"], grid["Y"], grid["Z"]
     mask = grid["boundary_mask"]
 
-    R_maj = float(R0_fm) * float(aspect)
-    R_min = float(R0_fm) / float(aspect)
+    R_base = float(R0_fm) * 0.65
+    R_maj = R_base * float(aspect)
+    R_min = R_base / float(aspect)
+
+    
+#    R_maj = float(R0_fm) * float(aspect)
+#    R_min = float(R0_fm) / float(aspect)
     tube_sigma = float(sigma_fm) * 0.72  # чуть более тонкие трубки, чтобы кольца не слипались в кашу
 
     # Тор 1 (u-кварк): плоскость XY, ось Z
