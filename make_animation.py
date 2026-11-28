@@ -127,10 +127,23 @@ def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, z
     pil_frames = []
     total = len(psi_frames)
 
+
+    ghost_u = np.zeros_like(np.abs(psi_frames[0]))    
+    ghost_phase = np.angle(psi_frames[0])
+    
     for k, psi_k in enumerate(psi_frames):
-        fig = plt.figure(figsize=(5.5, 5.0), dpi=110)
+#        fig = plt.figure(figsize=(5.5, 5.0), dpi=110)
+        fig = plt.figure(figsize=(10.5, 5.0), dpi=110)
+        ax1 = fig.add_subplot(121, projection="3d")
+        ax2 = fig.add_subplot(122, projection="3d")
+
+        ghost_u += np.abs(psi_k) ** 2
+        psi_ghost = np.sqrt(ghost_u / float(k + 1)) * np.exp(1j * ghost_phase)
+    
+        
         ax = fig.add_subplot(111, projection="3d")
-        draw_bh_ribbons_3d(ax, psi_k, grid, phase_shift=0.3 * k, init_centers=init_centers)
+#        draw_bh_ribbons_3d(ax, psi_k, grid, phase_shift=0.3 * k, init_centers=init_centers)
+        draw_bh_ribbons_3d(ax2, psi_ghost, grid, phase_shift=0.0, init_centers=init_centers)
         ax.set_xlim(-L_lim, L_lim)
         ax.set_ylim(-L_lim, L_lim)
         ax.set_zlim(-L_lim, L_lim)
