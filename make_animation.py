@@ -116,7 +116,7 @@ def build_snapshot_history_pngs(psi, grid, azim_deg=45.0, elev_deg=25.0, zoom=1.
     return png_list
 
 
-def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, zoom=1.6, fps=7):
+def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, zoom=1.6, fps=7, caption_txt=""):
     """Собирает GIF 3D-лент (B x H, цвет u) по шагам эволюции с крестами центров до и после распада."""
     import io
     import matplotlib.pyplot as plt
@@ -135,7 +135,11 @@ def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, z
         ax.set_ylim(-L_lim, L_lim)
         ax.set_zlim(-L_lim, L_lim)
         ax.view_init(elev=float(elev_deg), azim=float(azim_deg))
-        ax.set_title(f"Шаг эволюции {k + 1}/{total}", fontsize=10)
+
+        title_str = f"{caption_txt}\nШаг эволюции {k + 1}/{total}" if caption_txt else f"Шаг эволюции {k + 1}/{total}"
+        ax.set_title(title_str, fontsize=9)
+        
+#       ax.set_title(f"Шаг эволюции {k + 1}/{total}", fontsize=10)
         ax.set_xlabel("X (fm)", fontsize=8)
         ax.set_ylabel("Y (fm)", fontsize=8)
         ax.set_zlabel("Z (fm)", fontsize=8)
@@ -145,6 +149,8 @@ def build_vortex_evolution_gif(psi_frames, grid, azim_deg=45.0, elev_deg=25.0, z
         plt.close(fig)
         buf.seek(0)
         pil_frames.append(Image.open(buf).convert("P", palette=Image.ADAPTIVE))
+
+
 
     gif_buf = io.BytesIO()
     first = pil_frames.pop(0)
@@ -178,7 +184,7 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
 
     tau_min = min(v for v in lifetimes_s.values() if np.isfinite(v))
     gifs_6 = []
-    for idx, (p_name, (m_p, n_p), _, r_val) in enumerate(benchmark):
+    for idx, (p_name, (m_p, n_p), m_val, r_val) in enumerate(benchmark):
         tau_p = float(lifetimes_s.get(p_name, 1e-20))
         if np.isfinite(tau_p):
             steps_p = int(np.clip(180 * ((k_life * tau_p / tau_min) ** 0.06), 180, 900))
@@ -210,8 +216,14 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
             record_frames=int(n_frames) if is_radiative else 0,
             stop_on_buckling=not is_radiative,
         )
+
+        cap_str = f"{p_name} | ({m_p}, {n_p}) | E₀={m_val} МэВ | R₀={r_val} фм"
         if is_radiative and len(res_p.get("psi_frames", [])) >= 2:
-            gif_b = build_vortex_evolution_gif(res_p["psi_frames"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val)
+            gif_b = build_vortex_evolution_gif(res_p["psi_frames"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val, caption_txt=cap_str)
+
+        
+#        if is_radiative and len(res_p.get("psi_frames", [])) >= 2:
+#            gif_b = build_vortex_evolution_gif(res_p["psi_frames"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val)
         else:
             gif_b = build_vortex_gif(res_p["psi"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val, n_frames=int(n_frames))
 #        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p})", gif_b))
