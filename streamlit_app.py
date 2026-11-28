@@ -354,9 +354,9 @@ if make_6_gifs:
 
 if "vortex_gifs_6" in st.session_state:
     st.subheader("Динамика 6 найденных частиц")
-    cols_6 = st.columns(3)
+    cols_6 = st.columns(2)
     for idx, (p_name, topo_str, gif_b) in enumerate(st.session_state["vortex_gifs_6"]):
-        with cols_6[idx % 3]:
+        with cols_6[idx % 2]:
             st.markdown(f"**{p_name}** `{topo_str}`")
             st.image(gif_b)
             st.download_button(
