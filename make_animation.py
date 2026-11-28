@@ -178,7 +178,7 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
 
     tau_min = min(v for v in lifetimes_s.values() if np.isfinite(v))
     gifs_6 = []
-    for idx, (p_name, (m_p, n_p), _, _) in enumerate(benchmark):
+    for idx, (p_name, (m_p, n_p), _, r_val) in enumerate(benchmark):
         tau_p = float(lifetimes_s.get(p_name, 1e-20))
         if np.isfinite(tau_p):
             steps_p = int(np.clip(180 * ((k_life * tau_p / tau_min) ** 0.06), 180, 900))
@@ -195,8 +195,8 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
         prog_bar.progress(idx / float(total), text=f"Расчёт и рендер GIF ({idx + 1}/{total}): {p_name} ({m_p}, {n_p}) | {tau_lbl}...")
 
 
-        scale_r = (2.0 * 3.0) / max(float(m_p * n_p), 1.0)
-        r0_p = float(r_e_fm) * scale_r
+#        scale_r = (2.0 * 3.0) / max(float(m_p * n_p), 1.0)
+        r0_p = float(r_val)
     #    N_eff = min(max(int(n_grid), int(2 * max(abs(m_p), abs(n_p)))), 48)
         N_eff = min(max(int(n_grid), int(2 * max(abs(m_p), abs(n_p)))), 480)
         
