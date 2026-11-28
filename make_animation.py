@@ -216,7 +216,9 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
             record_frames=int(n_frames) if is_radiative else 0,
             stop_on_buckling=not is_radiative,
         )
-
+        st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
+        bk_lbl = "Изгиб ОК: ДА" if res_p.get("energies", {}).get("buckling_ok", False) else "Изгиб ОК: НЕТ"
+        amp_lbl = "Ядро ОК: ДА" if res_p.get("amp_ratio", 0.0) > 0.1 else "Ядро ОК: НЕТ"
         cap_str = f"{p_name} | ({m_p}, {n_p}) | E₀={m_val} МэВ | R₀={r_val} фм"
         if is_radiative and len(res_p.get("psi_frames", [])) >= 2:
             gif_b = build_vortex_evolution_gif(res_p["psi_frames"], grid_p, azim_deg=azim_deg, elev_deg=elev_deg, zoom=zoom_val, caption_txt=cap_str)
@@ -242,9 +244,7 @@ def render_six_particles_gifs(benchmark, lifetimes_s, k_life, r_e_fm, n_grid, ma
 #        gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl}", gif_b))
 
 
-        st_lbl = "Устойчив: ДА" if res_p.get("dynamically_stable", False) else "Устойчив: НЕТ"
-        bk_lbl = "Изгиб ОК: ДА" if res_p.get("energies", {}).get("buckling_ok", False) else "Изгиб ОК: НЕТ"
-        amp_lbl = "Ядро ОК: ДА" if res_p.get("amp_ratio", 0.0) > 0.1 else "Ядро ОК: НЕТ"
+
         gifs_6.append((f"{p_name} [{tau_lbl}]", f"({m_p}, {n_p}) | {st_lbl} | {bk_lbl} | {amp_lbl}", gif_b))
 
     
