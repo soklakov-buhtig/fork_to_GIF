@@ -86,9 +86,9 @@ def draw_bh_ribbons_3d(ax, psi, grid, phase_shift=0.0, init_centers=None, n_ribb
     by_s = gaussian_filter(by, sigma=0.95)
     bz_s = gaussian_filter(bz, sigma=0.95)
 
-    core_idx = np.argwhere(u >= 0.000000000000015 * u_max)
+    core_idx = np.argwhere(u >= 0.22 * u_max)
     if len(core_idx) == 0:
-        core_idx = np.argwhere(u >= 0.000000000000015 * u_max)
+        core_idx = np.argwhere(u >= 0.08 * u_max)
 
     if len(core_idx) > 0:
         stride = max(1, len(core_idx) // max(int(n_ribbons), 1))
