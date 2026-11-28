@@ -107,7 +107,9 @@ def draw_bh_ribbons_3d(ax, psi, grid, phase_shift=0.0, init_centers=None, n_ribb
             v2 /= np.maximum(np.linalg.norm(v2, axis=1, keepdims=True), 1e-12)
             traj[:, s, :] = np.clip(p + ds * v2, -0.95 * L_half, 0.95 * L_half)
         cmap = plt.get_cmap("turbo")
-        norm_c = colors.Normalize(vmin=0.05 * u_max, vmax=u_max)
+#        norm_c = colors.Normalize(vmin=0.05 * u_max, vmax=u_max)
+        norm_c = colors.Normalize(vmin=0.05 * u_max, vmax=0.45 * u_max)
+
         polys, face_colors = [], []
 
         for r_i in range(len(seeds)):
