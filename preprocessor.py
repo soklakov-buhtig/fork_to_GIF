@@ -49,11 +49,10 @@ def _single_elliptic_torus(X, Y, Z, R_major, R_minor, sigma_fm, m_tor, n_pol, ph
     phase = float(m_tor) * phi + float(n_pol) * theta + float(phase_offset)
     return core_profile * np.exp(1j * phase)
 
-
-def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=2, n_pol=5, amplitude=1.0, aspect=1.22):
+def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=1, n_pol=1, amplitude=1.0, aspect=1.22, signs=(1, 1, 1)):
     """
     Формирует объёмный 3D-вихрь протона из трёх взаимно ортогональных сцепленных
-    эллиптических торов Борромео в плоскостях (XY), (YZ) и (ZX).
+    эллиптических торов Борромео в плоскостях (XY), (YZ) и (ZX) с заданными знаками вращения signs.
     """
     X, Y, Z = grid["X"], grid["Y"], grid["Z"]
     mask = grid["boundary_mask"]
@@ -61,26 +60,21 @@ def init_proton_borromean_3d(grid, R0_fm, sigma_fm, m_tor=2, n_pol=5, amplitude=
     R_base = float(R0_fm) * 0.65
     R_maj = R_base * float(aspect)
     R_min = R_base / float(aspect)
+    tube_sigma = float(sigma_fm) * 0.50
 
-    
-#    R_maj = float(R0_fm) * float(aspect)
-#    R_min = float(R0_fm) / float(aspect)
-    tube_sigma = float(sigma_fm) * 0.72  # чуть более тонкие трубки, чтобы кольца не слипались в кашу
-
-    # Тор 1 (u-кварк): плоскость XY, ось Z
-    psi_xy = _single_elliptic_torus(X, Y, Z, R_maj, R_min, tube_sigma, m_tor, n_pol, phase_offset=0.0)
-    # Тор 2 (u-кварк): плоскость YZ, ось X (циклическая перестановка X->Y, Y->Z, Z->X)
-    psi_yz = _single_elliptic_torus(Y, Z, X, R_maj, R_min, tube_sigma, m_tor, n_pol, phase_offset=2.0 * np.pi / 3.0)
-    # Тор 3 (d-кварк): плоскость ZX, ось Y (циклическая перестановка X->Z, Y->X, Z->Y)
-    psi_zx = _single_elliptic_torus(Z, X, Y, R_maj, R_min, tube_sigma, m_tor, n_pol, phase_offset=4.0 * np.pi / 3.0)
+    s1, s2, s3 = signs
+    psi_xy = _single_elliptic_torus(X, Y, Z, R_maj, R_min, tube_sigma, s1 * m_tor, s1 * n_pol, phase_offset=0.0)
+    psi_yz = _single_elliptic_torus(Y, Z, X, R_maj, R_min, tube_sigma, s2 * m_tor, s2 * n_pol, phase_offset=2.0 * np.pi / 3.0)
+    psi_zx = _single_elliptic_torus(Z, X, Y, R_maj, R_min, tube_sigma, s3 * m_tor, s3 * n_pol, phase_offset=4.0 * np.pi / 3.0)
 
     psi = (psi_xy + psi_yz + psi_zx) * mask
 
     max_amp = np.max(np.abs(psi))
     if max_amp > 0:
-        psi = psi / max_amp * float(amplitude)
+        psi = psi / max_amp * (float(amplitude) * 0.65)
 
     return psi.astype(np.complex128)
+
 
 
 def init_hopf_vortex_3d(grid, R0_fm, sigma_fm, m_tor, n_pol, amplitude=1.0):
@@ -88,9 +82,20 @@ def init_hopf_vortex_3d(grid, R0_fm, sigma_fm, m_tor, n_pol, amplitude=1.0):
     Формирует начальное комплексное 3D-поле тороидально-полоидального вихря Хопфа (m_tor, n_pol).
     Если m_tor < 0, автоматически строит трёхосевой 3D-вихрь протона Борромео с (abs(m_tor), n_pol).
     """
-    if int(m_tor) < 0:
+
+
+    m_int = int(m_tor)
+    if m_int < 0:
+        sign_map = {
+            -1: (1, 1, 1),
+            -101: (1, 1, -1),
+            -102: (1, -1, -1),
+            -103: (1, 0, -1),
+        }
+        signs = sign_map.get(m_int, (1, 1, 1))
+        base_m = 1 if m_int in sign_map else abs(m_int)
         return init_proton_borromean_3d(
-            grid, R0_fm, sigma_fm, m_tor=abs(int(m_tor)), n_pol=int(n_pol), amplitude=amplitude
+            grid, R0_fm, sigma_fm, m_tor=base_m, n_pol=int(n_pol), amplitude=amplitude, signs=signs
         )
 
     X, Y, Z = grid["X"], grid["Y"], grid["Z"]
