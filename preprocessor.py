@@ -86,12 +86,18 @@ def init_hopf_vortex_3d(grid, R0_fm, sigma_fm, m_tor, n_pol, amplitude=1.0):
 
     m_int = int(m_tor)
     if m_int < 0:
+
         sign_map = {
-            -1: (1, 1, 1),
-            -101: (1, 1, -1),
-            -102: (1, -1, -1),
-            -103: (1, 0, -1),
+            -101: (1, 1, 1),    # ppp (S = 3/2, Delta++)
+            -102: (1, 1, -1),   # ppm (S = 1/2, Proton uud)
+            -103: (1, -1, 1),   # pmp (S = 1/2, Proton udu)
+            -104: (-1, 1, 1),   # mpp (S = 1/2, Proton duu)
+            -105: (1, -1, -1),  # pmm (S = 1/2, Neutron udd)
+            -106: (-1, 1, -1),  # mpm (S = 1/2, Neutron dud)
+            -107: (-1, -1, 1),  # mmp (S = 1/2, Neutron ddu)
+            -108: (-1, -1, -1), # mmm (S = 3/2, Anti-Delta)
         }
+
         signs = sign_map.get(m_int, (1, 1, 1))
         base_m = 1 if m_int in sign_map else abs(m_int)
         return init_proton_borromean_3d(
