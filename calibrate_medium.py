@@ -191,11 +191,12 @@ def calibrate_single_and_scan_spectrum(
 #     ("node6", (29, 47), 775.26, 0.25),
 # ]
 FOUND_PARTICLES_BENCHMARK = [
-    ("proton_borr_2_5_chargeR", (-2, 5), 938.27, 0.841),
-    ("proton_borr_2_5_compR", (-2, 5), 938.27, 0.210),
-    ("proton_borr_2_3_chargeR", (-2, 3), 938.27, 0.841),
-    ("proton_borr_1_1_chargeR", (-1, 1), 938.27, 0.841),
+    ("p_borr_11_ppp", (-1, 1), 938.27, 0.841),
+    ("p_borr_11_ppm_uud", (-101, 1), 938.27, 0.841),
+    ("p_borr_11_pmm_udd", (-102, 1), 938.27, 0.841),
+    ("p_borr_11_p0m", (-103, 1), 938.27, 0.841),
 ]
+
 
 
 
