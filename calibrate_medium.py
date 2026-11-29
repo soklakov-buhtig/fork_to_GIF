@@ -190,7 +190,7 @@ def calibrate_single_and_scan_spectrum(
 #     ("node5", (21, 34), 547.86, 0.36),
 #     ("node6", (29, 47), 775.26, 0.25),
 # ]
-FOUND_PARTICLES_BENCHMARK = [
+    FOUND_PARTICLES_BENCHMARK = [
     ("p_borr_11_ppp", (-1, 1), 938.27, 0.841),
     ("p_borr_11_ppm_uud", (-101, 1), 938.27, 0.841),
     ("p_borr_11_pmm_udd", (-102, 1), 938.27, 0.841),
